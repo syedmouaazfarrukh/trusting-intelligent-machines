@@ -6,17 +6,9 @@ Use [Notebook 02](../notebooks/02_Evolution_and_Reproduction.ipynb). This is a w
 
 ## Calculation workflow
 
-```mermaid
-flowchart TD
-    A[Read a figure caption and record settings] --> B[Construct the repeated-game payoff matrix]
-    B --> C[Compute population payoffs without self-interaction]
-    C --> D[Compute ordered fixation probabilities]
-    D --> E[Build the transition matrix]
-    E --> F[Solve for stationary frequencies]
-    F --> G[Calculate cooperation]
-    G --> H[Plot the parameter sweep]
-    H --> I[Compare with the source and explain differences]
-```
+![Illustrated components of the reproduction, from repeated interactions to evolutionary outcomes.](../assets/illustrations/model-roadmap.png)
+
+For each target: record settings, calculate pair and population payoffs, compute fixation and stationary probabilities, calculate cooperation, and compare the resulting plots with the source.
 
 ## Reproduction targets
 

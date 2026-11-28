@@ -10,12 +10,9 @@ Read and develop these notebooks in order. They are scaffolds containing explana
 | [02 · Evolution and reproduction](02_Evolution_and_Reproduction.ipynb) | Fixation, stationary frequencies, cooperation and figure reproduction | Checked calculations, parameter records, plots and discrepancy log |
 | [03 · Extension and presentation](03_Extension_and_Presentation.ipynb) | Additional investigation, critical interpretation and report structure | Controlled comparison, evidence-based conclusions and presentation plan |
 
-```mermaid
-flowchart LR
-    A[01 Understand and derive] --> B[02 Implement and reproduce]
-    B --> C[03 Investigate and explain]
-    C --> D[Report and presentation]
-```
+**Reading order:** 01 Understanding → 02 Reproduction → 03 Extension and interpretation → report and presentation.
+
+For illustrated explanations, start with the [worked scenario](../README.md#an-example-with-numbers) and [model overview](../README.md#components-of-the-model).
 
 ## Working practices
 

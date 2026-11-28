@@ -13,6 +13,7 @@ A group project for **INFO-F409: Foundations of Multi-Agent Learning**, reproduc
 ## Contents
 
 - [The question](#the-question)
+- [An example with numbers](#an-example-with-numbers)
 - [Components of the model](#components-of-the-model)
 - [What we plan to reproduce](#what-we-plan-to-reproduce)
 - [Possible work beyond the paper](#possible-work-beyond-the-paper)
@@ -32,21 +33,32 @@ The paper models this trade-off using repeated Prisoner's Dilemma interactions a
 
 The model offers theoretical insights relevant to human–machine interactions. It does not directly measure the behaviour of real users or deployed AI systems.
 
+## An example with numbers
+
+![A user builds trust in an AI assistant, checks less often, and risks exploitation. Seven cooperative rounds cost 1.75 points to check continuously versus 1 point in expected checking cost after trust.](assets/illustrations/trust-scenario.png)
+
+Imagine a shopping assistant repeatedly recommending products. The user checks whether each recommendation serves their needs. A helpful recommendation represents cooperation, and a deliberately poor deal represents defection. This is an analogy for the strategic model, not an empirical claim about AI intentions.
+
+**Cost-saving example:** assume both players cooperate throughout seven rounds, earning the focal player 1 point per round before checking costs. A check costs 0.25 points. After three verified cooperative rounds, the trusting player checks with probability 0.25 per remaining round.
+
+| Over seven cooperative rounds | Check every round | Trust after round 3 |
+|---|---:|---:|
+| Reward before checking costs | 7 | 7 |
+| Checks | 7 | 3 + 4 × 0.25 = 4 in expectation |
+| Checking cost | 1.75 | 1.00 in expectation |
+| Total net payoff | 5.25 | 6.00 in expectation |
+
+The **expected saving is 0.75 points**, provided cooperation continues. These are cumulative payoffs for a short teaching example; the paper's payoff matrix uses interaction averages. The illustration's exploitation scene describes a different possible outcome from this all-cooperative calculation.
+
+**The problem:** if the partner defects while the trusting player cooperates, the paper's baseline stage-game payoffs give the trusting player −1 and the defector +2, before checking costs. Reduced checking can delay detection. The project investigates how this trade-off changes which strategies spread and how much cooperation occurs.
+
+Random checking means an average frequency, not a guarantee of one check in every four rounds. This calculation illustrates the mechanism; it is not a reproduced experiment.
+
 ## Components of the model
 
-```mermaid
-flowchart TD
-    A[Repeated Prisoner's Dilemma] --> D[Expected payoff for every strategy pairing]
-    B[Five behavioural strategies] --> D
-    C[Trust threshold and checking costs] --> D
-    D --> E[Payoffs in a finite population]
-    E --> F[Fermi imitation rule]
-    F --> G[Single-mutant fixation probabilities]
-    G --> H[Rare-mutation transition matrix]
-    H --> I[Stationary strategy frequencies]
-    I --> J[Frequency of TUC]
-    I --> K[Overall cooperation]
-```
+![Illustrated roadmap: five strategies, repeated encounters, pair payoffs, evolution in a population of 100, and long-run trust and cooperation outcomes.](assets/illustrations/model-roadmap.png)
+
+The avatars represent behavioural rules, not fixed human or machine categories. The population illustration is symbolic. The 1% value is the neutral fixation benchmark, not a measured outcome.
 
 | Strategy | Main rule |
 |---|---|
@@ -77,15 +89,9 @@ We will compare numerical values, qualitative trends and parameter settings. Mat
 
 Our main candidate is **imperfect checking**: a check may fail to detect a defection. Introduce detection accuracy q while keeping p as the probability of performing a check. The extension should recover the original model when q = 1.
 
-```mermaid
-flowchart LR
-    A[Validate the original model] --> B[Choose one additional question]
-    B --> C[Check prior work and agree on scope]
-    C --> D[Define the changed rules]
-    D --> E[Recover the original baseline]
-    E --> F[Run matched comparisons]
-    F --> G[Explain the change in trust and cooperation]
-```
+![Imperfect detection example: of 100 defection opportunities, 25 are checked on average; with 80% detection accuracy, 20 are detected and 5 are missed.](assets/illustrations/imperfect-detection.png)
+
+For illustration, p = 0.25 and q = 0.80 give a detection probability of p × q = 0.20 per opportunity. The counts are expectations over 100 comparable opportunities with defection present, not a population composition or one uninterrupted evolving interaction. The baseline is recovered at q = 1.
 
 Other possibilities include checking how sensitive the findings are to population size or selection strength, or relaxing the rare-mutation assumption. These are **candidate investigations**, not completed work or claims of novelty. Frequent-mutation simulations would require substantially more implementation than the current reduced model.
 
@@ -97,6 +103,7 @@ See the [extension guide](docs/EXTENSIONS.md) for questions, controls, expected 
 .
 ├── README.md
 ├── requirements.txt          # Notebook-reading and validation tools
+├── assets/illustrations/     # Generated educational images and exact prompts
 ├── docs/
 │   ├── MODEL.md              # Components, strategies and parameters
 │   ├── REPRODUCTION.md       # Figure targets, workflow and checks
@@ -143,4 +150,4 @@ Suggested initial responsibilities: one member leads strategy/payoff work, one l
 
 Model descriptions and initial figure mapping use the [author preprint](https://arxiv.org/html/2007.11338v1), especially Sections 2–3. The [published article](https://doi.org/10.1016/j.cogsys.2021.02.003) remains the bibliographic reference. We will record any version differences that affect reproduction.
 
-AI assistance was used to prepare the explanatory text, notebook structure, documentation and diagrams in this starter repository. Research implementation is left to the team. Maintain an accurate record of further assistance and follow the course's disclosure requirements. These documents describe proposed work, not completed experimental results.
+AI assistance was used to prepare the explanatory text, notebook structure, documentation and image-generated educational illustrations in this starter repository. The exact image prompts and arithmetic notes are recorded in [the asset guide](assets/illustrations/README.md). Research implementation is left to the team. Maintain an accurate record of further assistance and follow the course's disclosure requirements. These documents describe proposed work, not completed experimental results.

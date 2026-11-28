@@ -17,18 +17,9 @@ The paper principally uses the donation game: R = b − c, S = −c, T = b and P
 
 ## 2. How trust changes behaviour
 
-```mermaid
-flowchart TD
-    A[Start an interaction as TFT] --> B[Observe the partner and update trust level]
-    B --> C{Trust threshold reached?}
-    C -- No --> D[Continue TFT behaviour]
-    D --> B
-    C -- Yes, TUC --> E[Cooperate and check with probability p]
-    C -- Yes, TUD --> F[Switch to defection]
-    E --> G{A check detects defection?}
-    G -- No --> E
-    G -- Yes --> H[Return to TFT behaviour]
-```
+![Trust scenario and seven-round checking-cost example.](../assets/illustrations/trust-scenario.png)
+
+The upper panels illustrate building trust, reduced checking and possible exploitation. The lower calculation assumes all seven rounds remain cooperative. See the [worked example](../README.md#an-example-with-numbers) for the arithmetic and assumptions.
 
 This diagram summarises the mechanism. It does not settle the exact within-round update order, cost timing, or post-detection bookkeeping. Those must follow the payoff equations and documented implementation decisions.
 
@@ -56,16 +47,9 @@ The text relates r to a random continuation probability, while its payoff expres
 
 ## 4. Evolution in the population
 
-```mermaid
-flowchart LR
-    A[Population uses resident strategy] --> B[One mutant appears]
-    B --> C[Payoffs influence imitation]
-    C --> D{Mutant fate}
-    D -- Disappears --> A
-    D -- Takes over --> E[Population uses mutant strategy]
-    E --> F[Next rare mutation]
-    A --> F
-```
+![The five stages of the research model, ending in long-run strategy and cooperation outcomes.](../assets/illustrations/model-roadmap.png)
+
+A mutant either disappears or takes over before the next mutation in the approximation. The next calculation concerns the resulting homogeneous population.
 
 The pairwise-comparison process favours copying higher-payoff strategies. Fixation probability summarises the chance that a single mutant eventually replaces the resident population. Under rare mutation, a small Markov chain tracks homogeneous population states.
 

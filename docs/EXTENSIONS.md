@@ -10,15 +10,9 @@ Use [Notebook 03](../notebooks/03_Extension_and_Presentation.ipynb) after valida
 
 The paper assumes that checking can correctly reveal the partner's action (Section 2.3 of the [preprint](https://arxiv.org/html/2007.11338v1)). Add q as the probability of detecting an actual defection conditional on a check. Keep p as the probability of performing that check.
 
-```mermaid
-flowchart TD
-    A[Partner defects after trust] --> B{Does TUC check?}
-    B -- No, probability 1-p --> C[Defection remains undetected]
-    B -- Yes, probability p --> D{Does the check detect it?}
-    D -- No, probability 1-q --> C
-    D -- Yes, probability q --> E[Detected defection triggers return to TFT]
-    C --> F[Trust-based behaviour continues under the proposed rule]
-```
+![Checking probability and detection accuracy illustrated using expected counts out of 100 opportunities.](../assets/illustrations/imperfect-detection.png)
+
+With p = 0.25 and q = 0.80, the expected counts over 100 comparable defection opportunities are 75 unchecked, 20 detected and 5 checked but missed. These are a probability illustration, not a simulated trajectory. Detection would change subsequent behaviour in the actual model.
 
 This diagram assumes false negatives only. It is a proposed rule, not an implemented extension.
 
@@ -54,15 +48,11 @@ Choose **one** focused extension first. These options are not a commitment to im
 
 ## Decision process
 
-```mermaid
-flowchart LR
-    A[Candidate question] --> B[Review paper and follow-up work]
-    B --> C[Check assignment expectations]
-    C --> D[Specify one controlled change]
-    D --> E[Agree on feasible scope]
-    E --> F[Implement and validate baseline recovery]
-    F --> G[Compare and interpret]
-```
+1. Review the candidate against the paper and follow-up work.
+2. Check assignment expectations and agree on scope.
+3. Define one controlled change and its assumptions.
+4. Implement it and verify baseline recovery.
+5. Compare outcomes and explain the evidence.
 
 ## Evidence for an additional contribution
 

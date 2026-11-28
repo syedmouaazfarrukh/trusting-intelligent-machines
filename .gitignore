@@ -1,0 +1,22 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local machine files and credentials
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Presentations are maintained separately
+presentation/
+presentations/
+*.ppt
+*.pptx
+
+# Bundled exports and archives
+*.zip

@@ -1,0 +1,9 @@
+Start with README.md for the project overview, diagrams and setup.
+Read notebooks/README.md for the notebook sequence and handoffs.
+Then open notebooks/01_Understanding_the_Model.ipynb.
+
+This repository contains planning material, not a completed reproduction.
+Your team writes the research implementation. The presentation is kept separately.
+
+Paper: https://doi.org/10.1016/j.cogsys.2021.02.003
+Preprint: https://arxiv.org/abs/2007.11338
